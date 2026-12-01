@@ -1,9 +1,15 @@
 {
     "device":  "SME-02",
-    "latest":  "1.3.0",
-    "updated_at":  "2026-11-19T06:31:32Z",
+    "latest":  "1.4.0",
+    "updated_at":  "2026-12-01T10:21:31Z",
     "repo":  "https://github.com/ngonluarecca/sme-fimware-release",
     "items":  [
+                  {
+                      "version":  "1.4.0",
+                      "date":  "2026-12-01T10:21:31Z",
+                      "encrypted_bundle":  "210162da6c9ba28140fe034d7d658da6:5bdedd303b43e515dfd49bf58ef8c775e29ab3e2c615171311eece9bbe8d7092ec5f5368414513bacd9c189db7b603c5054f884dfbb5837302748a99afca0e6342103855f82096884742fa5b0a49d9f5a2df90a9e106f493db8f0e0e420f0b8893b9fa7a78ca41bb2e16cea4790a6b1d8ca88abc138220a99458f4d19cc4d416e75b1db65f2b7f0cc98af21bfdee802486c5f95916a54ee791c6cdf66cfefb118fbd46027c6197d6c6d79d2ae4c1e61e55dc6ee09c3cf506eeccc5a753341089",
+                      "release_notes":  "[UI:app-sync] Tách riêng 2 ô cấu hình trên Web công tơ (\"Chu kỳ cập nhật màn hình Web công tơ\" `3–5s` và \"Chu kỳ đẩy số liệu về App Nhà Trọ\" `5s–24h` kèm các nút chọn nhanh `30s / 5p / 15p / 30p / 1h / 6h / 24h`), bổ sung ô chu kỳ Telemetry riêng trong cấu hình MQTT Broker.\n[Backend] Tách độc lập hoàn toàn 3 chu kỳ (WebSocket LAN, MQTT Telemetry `5s–86400s` + Heartbeat `60s`, Cloud HTTPS `5s–86400s` + Outbox `1–1440 phút` dùng `uint32_t` chống tràn); mọi sự kiện chốt số (tay, từ xa, theo lịch) đẩy **khẩn cấp tức thì (`0–1s`)** với backoff `5s → 15s → 30s` không làm lệch timer định kỳ.\n[UI:app-sync] Thiết kế lại mục **Kết Nối App Nhà Trọ** theo chuẩn mặc định `AUTO` (NAS LAN MQTT ↔ Cloud HTTPS 443), bổ sung khối dán/quét **1 mã `NTLINK|...`**, thanh chẩn đoán kết nối 4 bước tiếng Việt, nút kiểm tra/đẩy số ngay, tùy chọn MQTTS TLS `8883` và thẻ QR v2 (`SME02|...` kèm `TYPE`, `MODE`, `FW`)."
+                  },
                   {
                       "version":  "1.3.0",
                       "date":  "2026-11-19T06:31:32Z",

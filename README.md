@@ -14,6 +14,18 @@ Repository này **chỉ chứa các file nhị phân (`.bin`) và cấu hình `m
 
 ## [NOTES] Lịch Sử Phiên Bản & So Sánh Tính Năng Mới
 
+### v1.4.0 (2026-12-01) - Salt: `V2.1.0` | FW: 1517 KB | AES-256 Encrypted
+- [UI:app-sync] Tách riêng 2 ô cấu hình trên Web công tơ ("Chu kỳ cập nhật màn hình Web công tơ" `3–5s` và "Chu kỳ đẩy số liệu về App Nhà Trọ" `5s–24h` kèm các nút chọn nhanh `30s / 5p / 15p / 30p / 1h / 6h / 24h`), bổ sung ô chu kỳ Telemetry riêng trong cấu hình MQTT Broker.
+- [Backend] Tách độc lập hoàn toàn 3 chu kỳ (WebSocket LAN, MQTT Telemetry `5s–86400s` + Heartbeat `60s`, Cloud HTTPS `5s–86400s` + Outbox `1–1440 phút` dùng `uint32_t` chống tràn); mọi sự kiện chốt số (tay, từ xa, theo lịch) đẩy **khẩn cấp tức thì (`0–1s`)** với backoff `5s → 15s → 30s` không làm lệch timer định kỳ.
+- [UI:app-sync] Thiết kế lại mục **Kết Nối App Nhà Trọ** theo chuẩn mặc định `AUTO` (NAS LAN MQTT ↔ Cloud HTTPS 443), bổ sung khối dán/quét **1 mã `NTLINK|...`**, thanh chẩn đoán kết nối 4 bước tiếng Việt, nút kiểm tra/đẩy số ngay, tùy chọn MQTTS TLS `8883` và thẻ QR v2 (`SME02|...` kèm `TYPE`, `MODE`, `FW`).
+- [Backend] Xây dựng `CloudSyncManager` (`/api/meter/link`, `/api/meter/cloud/sync`, `/command-result`, `/history-chunk`) với chuyển mạch `AUTO`, heap guard + CA bundle (`root_ca_bundle.h`), nâng `STACK_NET_TASK` lên `8192`, bổ sung `/api/v1/app/claim`, `/test-connection`, `/sync-now` và hỗ trợ đủ 6 lệnh (`set_meter_sync`, `set_tariff`) trên cả Firmware lẫn `sme-bridge`.
+- [Backend] Nâng cấp `sme-bridge` hỗ trợ Zero-Config (`PROPERTY_ID=auto`, `PROPERTY_CODE`), trang Web Setup `:3005/setup` lưu `/data/bridge-config.json` dùng chung mã `NTLINK|...` và vận hành nhiều `BRIDGE_ID` cho mô hình Multi-Property Hybrid.
+- [UI:billing] Bổ sung khối **Đồng Bộ Số Công Tơ Cơ (Đối Chiếu)** trong tab Cài Đặt Giá & Chốt Số với ô tích bật/tắt, ô nhập chỉ số đối chiếu, cảnh báo khi thấp hơn sản lượng kỳ chốt đang chạy và nút Lưu riêng biệt.
+- [Backend] Thêm API `GET/POST /api/v1/meter_sync` và lưu độ lệch có dấu (`double offsetKwh`) trong NVS `sme_cfg`, thống nhất chỉ số tổng lũy tiến trên Web UI, WebSocket, MQTT, chốt sổ, `/daily_hist.bin` và `SyncOutbox` App Nhà Trọ (bảo toàn qua reset bộ đếm, chỉ xóa khi Factory Reset).
+- [Fix] Khắc phục lỗi race condition kết nối MQTT trong `sme-bridge` (`runtime.js`: kiểm tra DB health trước `mqtt.connect()`, gắn listener đồng bộ kèm fallback `mqttClient.connected`, log lỗi MQTT ra console), hoàn thiện UX trang `:3005/setup` (giữ placeholder mật khẩu MQTT đã lưu, tự làm mới trạng thái sau 1.5s) và dùng named volume `sme_bridge_data:/data` tránh lỗi quyền `EACCES` trên Synology NAS.
+- [Fix] Cập nhật `sme-bridge` (`config.js`, `runtime.js`, `bridge.js`, `db.js`) đăng ký topic `telemetry` và ánh xạ `energy`/`total_kwh`, `today_kwh`, `since_cutoff_kwh` vào bảng `meters` theo chu kỳ tiết kiệm băng thông **15–30 phút/lần** (ghi ngay lần đầu, khi DB còn 0 hoặc ngay sau lệnh Ping).
+- [Fix] Khắc phục lỗi DHCP Hostname hiển thị `esp32-xxxxxx` trên Router bằng cách gọi `WiFi.setHostname()` trước `WiFi.mode()` kèm `WiFi.STA.setHostname()` trước `WiFi.begin()` ở cả `esp32dev` và `esp32minimal`, đồng thời chuẩn hóa hostname theo RFC 1123 thành `SME-<MAC>` (giữ nguyên SoftAP `SME_<MAC>`).
+
 ### v1.3.0 (2026-11-19) - Salt: `V2.1.0` | FW: 1887 KB | AES-256 Encrypted
 - Bản phát hành ổn định v1.3.0.
 - Cập nhật tối ưu hiệu năng và sửa các lỗi phát sinh.
