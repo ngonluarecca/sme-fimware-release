@@ -14,6 +14,15 @@ Repository này **chỉ chứa các file nhị phân (`.bin`) và cấu hình `m
 
 ## [NOTES] Lịch Sử Phiên Bản & So Sánh Tính Năng Mới
 
+### v1.5.0 (2026-12-01) - ECDSA P-256 (`V2.2.0`) | FW: 1559 KB | SMEOTA02
+- [Backend] Siết bảo mật OTA: bắt buộc tệp firmware mã hóa & ký HMAC-SHA256 (`SMEOTA01`, từ chối file plaintext `0xE9` trừ khi bật cờ dev), bổ sung Root CA GitHub (`Sectigo E46/R46`, `USERTrust ECC`, `ISRG X2`, `DigiCert Root CA`) và bật xác thực SSL TLS cho OTA HTTPS.
+- [Backend] Bổ sung lớp mã hóa AES-256-CTR + HMAC-SHA256 gắn theo MAC chip (`NvsCrypto` / `nvs1:`) cho 8 trường nhạy cảm trong `StorageManager` (Wi-Fi, MQTT, API token, AppSync secret/PIN, License), tự động chuyển đổi từ NVS cũ và hỗ trợ giải mã trên `esp32minimal`.
+- [Backend] Nâng cấp bảo mật Firmware & Gateway (`security-hardening-handoff`): tắt tự mở SoftAP sau 30s rớt Wi-Fi khi đã có SSID, băm mật khẩu PBKDF2-HMAC-SHA256 (10.000 vòng + salt 16B), phiên đăng nhập CSPRNG 24h, giới hạn CORS LAN, loại bỏ `setInsecure()` khỏi Cloud HTTPS, đồng bộ giờ qua `/api/version`, xác thực `sig_v2` + `resp_sig` + chống replay 300s, ký HMAC MQTT uplink & chặn `pair` khi đã ghép nối.
+- [Backend] Chuyển hẳn sang **Phương án 2 (ECDSA P-256 bất đối xứng)**: nâng `NvsCrypto::MAX_PLAIN_LEN` lên `512` byte (dùng buffer động để lưu key `SME2-P256-...`), bổ sung `scripts/gen_license_p256.mjs`, tự động ký `SMEOTA02` trong `build_ota.bat` / `tag.ps1` / `release.ps1`, bật `LICENSE_ECDSA_ONLY=1` + `ALLOW_UNSIGNED_OTA_V1=0` và bỏ phụ thuộc `LICENSE_SALT_SECRET` / `MASTER_APP_SECRET` / `fw_salt_sync.json`.
+- [UI:auth] Yêu cầu đăng nhập cả trong AP Mode khi đã đổi mật khẩu mặc định, che mật khẩu `"********"` trên API Wi-Fi/MQTT/App, cập nhật gợi ý License `SME2-P256-...` / OTA `SMEOTA02` và bắt buộc mật khẩu người dùng khi xuất file sao lưu `ConfigBackup` (gỡ khóa cứng).
+- [Backend] Tăng cường bảo mật `sme-bridge` & SQL: khóa `:3005/setup` và `:3005/api/*` bằng Basic Auth/fail-closed `403`, xóa secret cũ khi đổi URL + quyền file `0600`, làm sạch `pin` lệnh `pair`, phát/kiểm tra `sig_v2` & HMAC MQTT uplink, siết `search_path`/`REVOKE` trong `schema_meter_sync.sql`.
+- [Fix] Gỡ bỏ hoàn toàn nhánh lệnh MQTT `"cutoff"` không chữ ký trong `MqttManager` và yêu cầu xác thực hợp lệ trên `POST /api/v1/auth/logout`.
+
 ### v1.4.0 (2026-12-01) - Salt: `V2.1.0` | FW: 1517 KB | AES-256 Encrypted
 - [UI:app-sync] Tách riêng 2 ô cấu hình trên Web công tơ ("Chu kỳ cập nhật màn hình Web công tơ" `3–5s` và "Chu kỳ đẩy số liệu về App Nhà Trọ" `5s–24h` kèm các nút chọn nhanh `30s / 5p / 15p / 30p / 1h / 6h / 24h`), bổ sung ô chu kỳ Telemetry riêng trong cấu hình MQTT Broker.
 - [Backend] Tách độc lập hoàn toàn 3 chu kỳ (WebSocket LAN, MQTT Telemetry `5s–86400s` + Heartbeat `60s`, Cloud HTTPS `5s–86400s` + Outbox `1–1440 phút` dùng `uint32_t` chống tràn); mọi sự kiện chốt số (tay, từ xa, theo lịch) đẩy **khẩn cấp tức thì (`0–1s`)** với backoff `5s → 15s → 30s` không làm lệch timer định kỳ.
