@@ -1,8 +1,26 @@
 {
     "device":  "SME-02",
-    "latest":  "1.6.0",
+    "latest":  "1.7.0",
     "repo":  "https://github.com/ngonluarecca/sme-fimware-release",
     "versions":  [
+                     {
+                         "version":  "1.7.0",
+                         "date":  "2026-12-15T05:59:33Z",
+                         "salt_version":  "V2.2.0",
+                         "license_mode":  "ecdsa_p256",
+                         "ota_encrypted":  true,
+                         "ota_format":  "SMEOTA02",
+                         "ota_ecdsa_signed":  true,
+                         "fw_size":  1694256,
+                         "minimal_size":  946672,
+                         "fw_url":  "https://raw.githubusercontent.com/ngonluarecca/sme-fimware-release/main/releases/v1.7.0/firmware.bin",
+                         "minimal_url":  "https://raw.githubusercontent.com/ngonluarecca/sme-fimware-release/main/releases/v1.7.0/firmware_minimal.bin",
+                         "changelog":  [
+                                           "`[UI:system]` `[Backend]` Bổ sung thanh tiến trình, trạng thái từng bước (`đồng bộ UTC/SSL` -\u003e `kết nối` -\u003e `tải \u0026 nạp % / KB / KB/s` -\u003e `xác thực Flash` -\u003e `khởi động lại`), báo lỗi chi tiết và tự kết nối lại sau reboot khi cập nhật OTA từ link/GitHub (`POST /api/v1/ota/trigger` chạy nền + `GET /api/v1/ota/progress`).",
+                                           "`[UI:wol]` `[Backend]` Nâng cấp tab WOL \u0026 Tự Động Hóa: chuyển khung **Quản Lý NAS \u0026 UPS** thành **Popup Chi Tiết Thiết Bị** khi bấm vào thẻ trên danh sách Thiết Bị (hỗ trợ NAS/UPS, PC/Server \u0026 Công tơ LAN) và bỏ tab NAS riêng; thêm nút **Chạy thử (`POST /api/v1/wol/rule/trigger`)** kiểm tra nhanh từng quy tắc IF-THEN; hỗ trợ **Popup CRUD**, **DSM 7 2FA Trusted Device (`did`)** và **chuỗi nhiều bước THEN + Delay không chặn**.",
+                                           "`[Fix]` `[UI:wol]` Sửa lỗi hiển thị `CPU 100%` trên Synology DSM 7 (chỉ cộng `user_load + system_load`, bỏ `other_load`), ẩn mức `0°C` khi Xpenology không đọc cảm biến nhiệt hệ thống, và khắc phục cảnh báo biên dịch `snprintf` trong `wol_manager.cpp`."
+                                       ]
+                     },
                      {
                          "version":  "1.6.0",
                          "date":  "2026-12-15T03:22:23Z",

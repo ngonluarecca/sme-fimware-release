@@ -14,6 +14,11 @@ Repository này **chỉ chứa các file nhị phân (`.bin`) và cấu hình `m
 
 ## [NOTES] Lịch Sử Phiên Bản & So Sánh Tính Năng Mới
 
+### v1.7.0 (2026-12-15) - ECDSA P-256 (`V2.2.0`) | FW: 1655 KB | SMEOTA02
+- `[UI:system]` `[Backend]` Bổ sung thanh tiến trình, trạng thái từng bước (`đồng bộ UTC/SSL` -> `kết nối` -> `tải & nạp % / KB / KB/s` -> `xác thực Flash` -> `khởi động lại`), báo lỗi chi tiết và tự kết nối lại sau reboot khi cập nhật OTA từ link/GitHub (`POST /api/v1/ota/trigger` chạy nền + `GET /api/v1/ota/progress`).
+- `[UI:wol]` `[Backend]` Nâng cấp tab WOL & Tự Động Hóa: chuyển khung **Quản Lý NAS & UPS** thành **Popup Chi Tiết Thiết Bị** khi bấm vào thẻ trên danh sách Thiết Bị (hỗ trợ NAS/UPS, PC/Server & Công tơ LAN) và bỏ tab NAS riêng; thêm nút **Chạy thử (`POST /api/v1/wol/rule/trigger`)** kiểm tra nhanh từng quy tắc IF-THEN; hỗ trợ **Popup CRUD**, **DSM 7 2FA Trusted Device (`did`)** và **chuỗi nhiều bước THEN + Delay không chặn**.
+- `[Fix]` `[UI:wol]` Sửa lỗi hiển thị `CPU 100%` trên Synology DSM 7 (chỉ cộng `user_load + system_load`, bỏ `other_load`), ẩn mức `0°C` khi Xpenology không đọc cảm biến nhiệt hệ thống, và khắc phục cảnh báo biên dịch `snprintf` trong `wol_manager.cpp`.
+
 ### v1.6.0 (2026-12-15) - ECDSA P-256 (`V2.2.0`) | FW: 1609 KB | SMEOTA02
 - [Perf] Nâng cấp tối ưu quy mô 100–1.000+ công tơ (Phần E): giữ MQTT LWT KeepAlive 20s (`sme/meter/<mac>/status`), thêm Random Jitter ±15% + giãn khởi động `0–3s` (`MqttManager`) & `0–5s` (`CloudSyncManager`); tối ưu `sme-bridge` với In-Memory Dirty Buffer + Cache TTL 60s + Batch UPSERT 300 dòng mỗi 20s (xả khẩn 1,5s khi LWT `offline`/`pzem_ok=false`), bổ sung RPC `batch_update_meter_status` & index `idx_meters_property_paired_updated` trong `schema_meter_sync.sql`, và log xác nhận Basic Auth khi khởi động.
 - [Backend] Bổ sung cơ chế Auto-Reconcile chạy ngầm giãn tải cho 100+ công tơ trong `sme-bridge` (kiểm tra mỗi 6 giờ + sau `00:15` giờ địa phương & khi công tơ vừa online lại), dùng Concurrency Queue giới hạn tối đa 3 công tơ song song chỉ kéo đúng khoảng ngày thiếu (`limit: 20`).
