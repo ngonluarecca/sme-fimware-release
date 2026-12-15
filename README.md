@@ -14,6 +14,9 @@ Repository này **chỉ chứa các file nhị phân (`.bin`) và cấu hình `m
 
 ## [NOTES] Lịch Sử Phiên Bản & So Sánh Tính Năng Mới
 
+### v1.8.0 (2026-12-15) - ECDSA P-256 (`V2.2.0`) | FW: 1715 KB | SMEOTA02
+- `[Fix]` `[Backend]` Khắc phục lỗi tải Firmware OTA qua HTTPS (`mã -1`) & bổ sung **OTA Quiet Mode** cho cả tải từ link và nạp `.bin` thủ công: tạm giải phóng WebSocket, MQTT/MQTTS, WOL/Automation, Biểu đồ 24h RAM và vòng đọc cảm biến (tự khôi phục toàn bộ nếu lỗi/hủy/timeout), chuyển sang `x509_crt_bundle`, sửa timeout 15s/20s, tự thử lại 1 lần và báo rõ mã lỗi SSL/RAM.
+
 ### v1.7.0 (2026-12-15) - ECDSA P-256 (`V2.2.0`) | FW: 1655 KB | SMEOTA02
 - `[UI:system]` `[Backend]` Bổ sung thanh tiến trình, trạng thái từng bước (`đồng bộ UTC/SSL` -> `kết nối` -> `tải & nạp % / KB / KB/s` -> `xác thực Flash` -> `khởi động lại`), báo lỗi chi tiết và tự kết nối lại sau reboot khi cập nhật OTA từ link/GitHub (`POST /api/v1/ota/trigger` chạy nền + `GET /api/v1/ota/progress`).
 - `[UI:wol]` `[Backend]` Nâng cấp tab WOL & Tự Động Hóa: chuyển khung **Quản Lý NAS & UPS** thành **Popup Chi Tiết Thiết Bị** khi bấm vào thẻ trên danh sách Thiết Bị (hỗ trợ NAS/UPS, PC/Server & Công tơ LAN) và bỏ tab NAS riêng; thêm nút **Chạy thử (`POST /api/v1/wol/rule/trigger`)** kiểm tra nhanh từng quy tắc IF-THEN; hỗ trợ **Popup CRUD**, **DSM 7 2FA Trusted Device (`did`)** và **chuỗi nhiều bước THEN + Delay không chặn**.

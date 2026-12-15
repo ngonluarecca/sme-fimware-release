@@ -1,8 +1,24 @@
 {
     "device":  "SME-02",
-    "latest":  "1.7.0",
+    "latest":  "1.8.0",
     "repo":  "https://github.com/ngonluarecca/sme-fimware-release",
     "versions":  [
+                     {
+                         "version":  "1.8.0",
+                         "date":  "2026-12-15T06:28:01Z",
+                         "salt_version":  "V2.2.0",
+                         "license_mode":  "ecdsa_p256",
+                         "ota_encrypted":  true,
+                         "ota_format":  "SMEOTA02",
+                         "ota_ecdsa_signed":  true,
+                         "fw_size":  1756464,
+                         "minimal_size":  946672,
+                         "fw_url":  "https://raw.githubusercontent.com/ngonluarecca/sme-fimware-release/main/releases/v1.8.0/firmware.bin",
+                         "minimal_url":  "https://raw.githubusercontent.com/ngonluarecca/sme-fimware-release/main/releases/v1.8.0/firmware_minimal.bin",
+                         "changelog":  [
+                                           "`[Fix]` `[Backend]` Khắc phục lỗi tải Firmware OTA qua HTTPS (`mã -1`) \u0026 bổ sung **OTA Quiet Mode** cho cả tải từ link và nạp `.bin` thủ công: tạm giải phóng WebSocket, MQTT/MQTTS, WOL/Automation, Biểu đồ 24h RAM và vòng đọc cảm biến (tự khôi phục toàn bộ nếu lỗi/hủy/timeout), chuyển sang `x509_crt_bundle`, sửa timeout 15s/20s, tự thử lại 1 lần và báo rõ mã lỗi SSL/RAM."
+                                       ]
+                     },
                      {
                          "version":  "1.7.0",
                          "date":  "2026-12-15T05:59:33Z",
