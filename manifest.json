@@ -1,8 +1,33 @@
 {
     "device":  "SME-02",
-    "latest":  "1.5.0",
+    "latest":  "1.6.0",
     "repo":  "https://github.com/ngonluarecca/sme-fimware-release",
     "versions":  [
+                     {
+                         "version":  "1.6.0",
+                         "date":  "2026-12-15T03:22:23Z",
+                         "salt_version":  "V2.2.0",
+                         "license_mode":  "ecdsa_p256",
+                         "ota_encrypted":  true,
+                         "ota_format":  "SMEOTA02",
+                         "ota_ecdsa_signed":  true,
+                         "fw_size":  1647760,
+                         "minimal_size":  946672,
+                         "fw_url":  "https://raw.githubusercontent.com/ngonluarecca/sme-fimware-release/main/releases/v1.6.0/firmware.bin",
+                         "minimal_url":  "https://raw.githubusercontent.com/ngonluarecca/sme-fimware-release/main/releases/v1.6.0/firmware_minimal.bin",
+                         "changelog":  [
+                                           "[Perf] Nâng cấp tối ưu quy mô 100–1.000+ công tơ (Phần E): giữ MQTT LWT KeepAlive 20s (`sme/meter/\u003cmac\u003e/status`), thêm Random Jitter ±15% + giãn khởi động `0–3s` (`MqttManager`) \u0026 `0–5s` (`CloudSyncManager`); tối ưu `sme-bridge` với In-Memory Dirty Buffer + Cache TTL 60s + Batch UPSERT 300 dòng mỗi 20s (xả khẩn 1,5s khi LWT `offline`/`pzem_ok=false`), bổ sung RPC `batch_update_meter_status` \u0026 index `idx_meters_property_paired_updated` trong `schema_meter_sync.sql`, và log xác nhận Basic Auth khi khởi động.",
+                                           "[Backend] Bổ sung cơ chế Auto-Reconcile chạy ngầm giãn tải cho 100+ công tơ trong `sme-bridge` (kiểm tra mỗi 6 giờ + sau `00:15` giờ địa phương \u0026 khi công tơ vừa online lại), dùng Concurrency Queue giới hạn tối đa 3 công tơ song song chỉ kéo đúng khoảng ngày thiếu (`limit: 20`).",
+                                           "[Backend] Gỡ bỏ hoàn toàn mDNS (`ESPmDNS`), bổ sung bộ **Quản Lý Tính Năng (`FeatureConfig` bitmask)** giúp giải phóng RAM động (~17.3 KB từ `HistoryBuffer`, WebSocket, Cloud Sync, MQTT/HASS, Giá tiền, Đồng bộ số) và thêm module **WOL \u0026 Tự Động Hóa (`WolManager`)** hỗ trợ Wake-on-LAN, Safe Shutdown Synology DSM 7 (HTTP LAN), đọc APC UPS qua NUT (`3493`) kèm ước lượng pin Hybrid LiFePO4/PbAc, đọc công tơ SME-02 khác trong LAN, hẹn giờ \u0026 IF-THEN Automation, cùng MQTT/Home Assistant Discovery.",
+                                           "[UI:system] Thêm thẻ **Quản Lý Tính Năng \u0026 Tối Ưu RAM** với 3 cấu hình mẫu nhanh (`Nhà Trọ`, `Gia Đình/Homelab`, `Siêu Nhẹ`) và tự động ẩn/hiện giao diện theo từng module; gỡ bỏ hiển thị mDNS trên toàn bộ UI.",
+                                           "[UI:wol] Bổ sung tab **WOL \u0026 Tự Động** (4 phân trang: Thiết bị + dò MAC ARP + NUT/Peer Meter, Hẹn giờ, Trình tạo khối IF-THEN kèm 3 mẫu nhanh, Nhật ký 20 dòng).",
+                                           "[Fix] Sửa tràn `outBuf` gói `history_chunk` trên Firmware (`MqttManager` nâng `outBuf[1450]`, format gọn `%.2f`, kẹp `limit` `1..25` \u0026 tự rút ngắn chunk kèm tính lại `next_cursor`/`has_more`/`sig` khi sát trần MQTT 1536 B; `CloudSyncManager` hỗ trợ `limit` tối đa `80`).",
+                                           "[Fix] Hạ mặc định `statusTouchIntervalMs` của `sme-bridge` xuống `60000` ms chống báo \"Mất kết nối\" ảo, không nuốt lỗi Outbox DB/ACK, và bổ sung upsert dự phòng `meter_daily_readings` (`seq_id = 0`) từ heartbeat/telemetry để không mất ngày khi qua `00:00`.",
+                                           "[Fix] Vá lỗi xác thực `sig_v2` trong `SyncCrypto::canonicalizeJson()` (`src/core/sync_crypto.cpp`): serialize qua biến `String tmp` trước khi nối vào `out` để tránh `ArduinoJson v7` xóa trắng chuỗi `v2|\u003ccmd\u003e|\u003ccmd_id\u003e|\u003cts\u003e|...` ở các lệnh có payload (`history_pull`, `set_meter_sync`, `set_tariff`).",
+                                           "[Fix] Vá lỗi rủi ro tràn stack `NetTaskCore0` khi xử lý `history_pull`: chuyển `recs[25]`, `rowNums[25][2][16]`, `outBuf[1450]` sang `static` trong `MqttManager`, giảm `DailyHistoryRecord chunk[64]` xuống `chunk[16]` trong `DailyHistoryManager` và nâng `STACK_NET_TASK` lên `10240` bytes.",
+                                           "[Perf] Tăng tốc kéo lịch sử \u003e300 ngày trong `sme-bridge`: nới timeout `history_pull` lên `30s` khi phân trang nhiều chunk và gom RAM 80–100 dòng (`historyBatchFlushSize = 90`) mới gọi `importHistoryBatch` 1 lần."
+                                       ]
+                     },
                      {
                          "version":  "1.5.0",
                          "date":  "2026-12-01T13:57:48Z",
