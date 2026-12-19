@@ -14,6 +14,17 @@ Repository này **chỉ chứa các file nhị phân (`.bin`) và cấu hình `m
 
 ## [NOTES] Lịch Sử Phiên Bản & So Sánh Tính Năng Mới
 
+### v1.9.0 (2026-12-19) - ECDSA P-256 (`V2.2.0`) | FW: 1767 KB | SMEOTA02
+- `[UI:dashboard]` Bổ sung **tooltip tương tác** (rê chuột / chạm tay) hiển thị chi tiết giá trị (`W/V/A`, `kWh/đ`, `%` so sánh kỳ trước) và **nhãn số tự động chống chồng lấp** trực tiếp trên cả biểu đồ phụ tải 24h lẫn biểu đồ cột điện năng LittleFS.
+- `[UI:system]` Bổ sung **MAC thiết bị** (viết liền, an toàn trên Windows) và **phiên bản Firmware** vào tên file khi xuất cấu hình JSON (`sme02_cfg_<MAC>_v<FW>_<YYYYMMDD>.json`) để dễ phân biệt nhiều công tơ.
+- `[UI:dashboard]` `[Backend]` Thiết kế lại quy ước **3 đèn LED trạng thái** (LED 1 Đỏ: RTC+PZEM; LED 2 Xanh: AP/Tìm Wi-Fi/Chỉ LAN/Có Internet; LED 3 Xanh: MQTT/Cloud sáng đứng, WebSocket-only nháy ngắn; Cả 3 chạy đuổi khi OTA) kèm phát hiện **Internet vs Chỉ LAN** siêu nhẹ (`1.1.1.1:53` / `8.8.8.8:53` + tận dụng NTP/Cloud/Telegram) và hiển thị ngay trên thanh trạng thái Web UI & bước chẩn đoán.
+- `[UI:system]` `[Backend]` Nâng cấp **Sao lưu & Phục hồi JSON (`ConfigBackup` schema v2, trần 40 KB)** tự động sao lưu động toàn bộ `sme_cfg` (lọc key gắn chip), file `/*_config.json` & `/*_msgs.json` trên LittleFS và bí mật `sme_wol` (mã hóa AES-256 theo mật khẩu người dùng), thêm 2 tùy chọn bao gồm **WOL/NAS/Automation/Telegram** (mặc định bật) và **độ lệch đồng bộ công tơ cơ** (mặc định tắt).
+- `[UI:wol]` `[Backend]` Ghim thẻ **`⚡ Công Tơ Này (Nội bộ)`** ở đầu danh sách thiết bị (menu `⋮` & popup chi tiết quản lý hẹn giờ/auto riêng không cần Bearer Token), hỗ trợ **Hẹn Giờ gửi báo cáo Telegram** (`action=5`, kèm trình soạn HTML/Emoji/biến `{month_kwh}`, `{total_kwh}` lưu trên LittleFS).
+- `[UI:settings]` `[Backend]` Thêm nút **Hiện/Ẩn**, **Sao chép** và **Tạo mới** API Bearer Token (xác thực Admin qua `GET /api/v1/api/token`, `no-store`) tại tab **Thiết Lập API / MQTT**.
+- `[UI:wol]` `[Backend]` Thêm **sub-tab 3 `✈️ Telegram`** quản lý nhóm/bot Telegram (tối đa 8 nhóm, Bot Token mã hóa AES-256 trong NVS, nút Gửi thử) và **Action `✈️ Gửi tin nhắn Telegram`** trong IF-THEN Automation kèm thanh công cụ định dạng HTML (`B`/`I`/`U`/`S`/`</>`/`↵`), chèn Icon/biến động (`{time}`, `{rule}`, `{v}`, `{i}`, `{p}`, `{kwh}`, `{ups_v}`, `{ups_soc}`, `{ups_min}`, `{ups_status}`), khung xem trước trực tiếp và lưu mẫu tin trên LittleFS tiết kiệm RAM (`POST /api/v1/wol/telegram`, `/delete`, `/test`).
+- `[UI:wol]` Bỏ 2 tab Hẹn Giờ & Tự Động Hóa riêng, gom **Hẹn Giờ**, **Tự Động Hóa**, **Sửa**, **Xóa** vào menu **3 chấm (`⋮`)** góc trên phải từng thẻ thiết bị và bổ sung nút **Bật/Tắt**, **Chạy thử**, **Sửa**, **Xóa** ngay trong popup chi tiết từng thiết bị.
+- `[UI:dashboard]` `[Fix]` Sửa lỗi nháy đỏ giả (`RTC Lỗi` / `Mất Wi-Fi` / `MQTT Chờ`) trên thanh trạng thái khi chuyển tab do các API con (`/api/v1/mqtt`, `/api/v1/system/time`) trả về dữ liệu thiếu trường; giữ nguyên trạng thái cũ khi trường không có mặt trong payload và cache trạng thái `Internet / Chỉ LAN`.
+
 ### v1.8.0 (2026-12-15) - ECDSA P-256 (`V2.2.0`) | FW: 1715 KB | SMEOTA02
 - `[Fix]` `[Backend]` Khắc phục lỗi tải Firmware OTA qua HTTPS (`mã -1`) & bổ sung **OTA Quiet Mode** cho cả tải từ link và nạp `.bin` thủ công: tạm giải phóng WebSocket, MQTT/MQTTS, WOL/Automation, Biểu đồ 24h RAM và vòng đọc cảm biến (tự khôi phục toàn bộ nếu lỗi/hủy/timeout), chuyển sang `x509_crt_bundle`, sửa timeout 15s/20s, tự thử lại 1 lần và báo rõ mã lỗi SSL/RAM.
 
