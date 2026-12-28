@@ -14,6 +14,13 @@ Repository này **chỉ chứa các file nhị phân (`.bin`) và cấu hình `m
 
 ## [NOTES] Lịch Sử Phiên Bản & So Sánh Tính Năng Mới
 
+### v1.10.0 (2026-12-28) - ECDSA P-256 (`V2.2.0`) | FW: 1775 KB | SMEOTA02
+- `[UI:wol]` `[Backend]` Nâng cấp giám sát **APC NUT UPS & Telegram**: hiển thị **thời gian dự kiến pin độ** ngay cả khi đang dùng điện lưới (`OL`, nâng DoD LiFePO4 lên `90%`), tự **tăng tốc poll NUT `5s`** khi mất điện, tự **ghi log sự kiện `OL ↔ OB / OB LB / mất-nối lại NUT`** vào Nhật Ký (30 dòng), và bổ sung **hàng đợi gửi bù Telegram** tối đa 4 tin (chờ tối đa 6 giờ khi rớt Wi-Fi/Internet).
+- `[UI:secrets]` `[Backend]` `[Fix]` Sửa lỗi nút mắt **Hiện/Ẩn (👁️/🙈)** không hiển thị giá trị thật trên toàn bộ các trường bí mật bị che (**Telegram Bot Token**, **MQTT Password**, **3 mật khẩu Wi-Fi**, **mật khẩu Synology DSM**, **Token công tơ SME-02 khác**): bổ sung endpoint `POST /api/v1/secrets/reveal` (chỉ cho phép phiên đăng nhập **Admin**, `Cache-Control: no-store`), tự reset trạng thái `password`/icon khi mở modal hoặc tải lại tab, và thêm nút hiện/ẩn cho 2 ô đổi mật khẩu nhanh trên màn hình khóa License.
+- `[Chore]` Ghim `platform = espressif32 @ 8.0.0` trong `platformio.ini` để tránh PlatformIO tự nâng lên `9.0.0` (ESP-IDF 6 / mbedTLS 4.0) gây lỗi biên dịch các module mã hóa.
+- `[UI:secrets]` `[Backend]` `[Fix]` Sửa lỗi nút mắt **Hiện/Ẩn (👁️/🙈)** không hiển thị giá trị thật trên toàn bộ các trường bí mật bị che (**Telegram Bot Token**, **MQTT Password**, **3 mật khẩu Wi-Fi**, **mật khẩu Synology DSM**, **Token công tơ SME-02 khác**): bổ sung endpoint `POST /api/v1/secrets/reveal` (chỉ cho phép phiên đăng nhập **Admin**, `Cache-Control: no-store`), tự reset trạng thái `password`/icon khi mở modal hoặc tải lại tab, và thêm nút hiện/ẩn cho 2 ô đổi mật khẩu nhanh trên màn hình khóa License.
+- `[Chore]` Ghim `platform = espressif32 @ 8.0.0` trong `platformio.ini` để tránh PlatformIO tự nâng lên `9.0.0` (ESP-IDF 6 / mbedTLS 4.0) gây lỗi biên dịch các module mã hóa.
+
 ### v1.9.0 (2026-12-19) - ECDSA P-256 (`V2.2.0`) | FW: 1767 KB | SMEOTA02
 - `[UI:dashboard]` Bổ sung **tooltip tương tác** (rê chuột / chạm tay) hiển thị chi tiết giá trị (`W/V/A`, `kWh/đ`, `%` so sánh kỳ trước) và **nhãn số tự động chống chồng lấp** trực tiếp trên cả biểu đồ phụ tải 24h lẫn biểu đồ cột điện năng LittleFS.
 - `[UI:system]` Bổ sung **MAC thiết bị** (viết liền, an toàn trên Windows) và **phiên bản Firmware** vào tên file khi xuất cấu hình JSON (`sme02_cfg_<MAC>_v<FW>_<YYYYMMDD>.json`) để dễ phân biệt nhiều công tơ.
